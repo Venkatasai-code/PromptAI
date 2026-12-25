@@ -136,7 +136,7 @@ async function generateTextPrompt() {
 
     try {
         const response = await fetch(
-            "http://127.0.0.1:8000/generate-unified-text",
+           "https://promptai-1ndq.onrender.com/generate-unified-text",
             {
                 method: "POST",
                 headers: {
@@ -251,7 +251,7 @@ async function generateImagePrompt() {
     try {
 
     const response = await fetch(
-        "http://127.0.0.1:8000/generate-unified-image",
+        "https://promptai-1ndq.onrender.com/generate-unified-image",
         {
             method: "POST",
             body: formData
@@ -495,7 +495,7 @@ async function generateVideoPrompt() {
 
     try {
         const response = await fetch(
-            "http://127.0.0.1:8000/generate-unified-video",
+            "https://promptai-1ndq.onrender.com/generate-unified-video",
             {
                 method: "POST",
                 body: formData
@@ -688,7 +688,7 @@ async function loadPromptHistory() {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:8000/prompt-history"
+           "https://promptai-1ndq.onrender.com/prompt-history",
         );
 
         if (!response.ok) {
