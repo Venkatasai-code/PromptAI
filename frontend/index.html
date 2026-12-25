@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptAI - AI Prompt Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1>PromptAI</h1>
+        <p>Transform your ideas into powerful AI prompts.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome">
+            <h2>Create Better AI Prompts</h2>
+            <p>Enter text or upload media to generate detailed prompts.</p>
+        </section>
+
+        <!-- GENERATOR SECTION -->
+        <section class="generator">
+
+            <!-- TABS -->
+            <div class="tabs">
+
+                <button type="button" class="tab active" data-tab="text">
+                    Text
+                </button>
+
+                <button type="button" class="tab" data-tab="image">
+                    Image
+                </button>
+
+                <button type="button" class="tab" data-tab="video">
+                    Video
+                </button>
+
+            </div>
+
+            <!-- TEXT SECTION -->
+            <div class="input-section" id="text-section">
+
+                <label for="text-input">Enter your idea</label>
+
+                <textarea
+                    id="text-input"
+                    placeholder="Example: A futuristic city with flying cars..."
+                ></textarea>
+
+                <div class="customization">
+
+                    <h3>Customize Your Prompt</h3>
+
+                    <label for="category">Prompt Category</label>
+
+                    <select id="category">
+                        <option value="General">General</option>
+                        <option value="Photography">Photography</option>
+                        <option value="Cinematic">Cinematic</option>
+                        <option value="Anime">Anime</option>
+                        <option value="3D Art">3D Art</option>
+                        <option value="Realistic">Realistic</option>
+                        <option value="Marketing">Marketing</option>
+                    </select>
+
+                    <label for="length">Prompt Length</label>
+
+                    <select id="length">
+                        <option value="Short">Short</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Detailed">Detailed</option>
+                    </select>
+
+                    <label for="extra-instructions">
+                        Additional Instructions (Optional)
+                    </label>
+                    <textarea
+                        id="extra-instructions"
+                        placeholder="Example: Use warm lighting and a professional style..."
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+            <!-- IMAGE SECTION -->
+            <div class="input-section hidden" id="image-section">
+
+                <label for="image-mode">Choose Image Analysis Mode</label>
+
+                <select id="image-mode">
+                    <option value="description">Image Description</option>
+                    <option value="recreation" selected>Image Recreation</option>
+                    <option value="style">Style Analysis</option>
+                </select>
+
+                <label for="image-input">Upload an image</label>
+
+                <input
+                    type="file"
+                    id="image-input"
+                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                >
+
+                <div id="image-preview-container" class="hidden">
+
+                    <img
+                        id="image-preview"
+                        src=""
+                        alt="Selected image preview"
+                    >
+
+                    <button type="button" id="remove-image-btn">
+                        Remove Image
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- VIDEO SECTION -->
+            <div class="input-section hidden" id="video-section">
+
+                <label for="video-input">Upload a video</label>
+
+                <input
+                    type="file"
+                    id="video-input"
+                    accept=".mp4,.mov,.avi,.webm,.mkv"
+                >
+
+                <p>
+                    Supported formats: MP4, MOV, AVI, WEBM and MKV.
+                    Maximum file size: 100 MB.
+                </p>
+            
+<!-- Video Preview -->
+<div id="video-preview-container" class="hidden">
+
+    <h3>Video Preview</h3>
+
+    <video
+        id="video-preview"
+        controls
+        preload="metadata"
+    >
+        Your browser does not support video playback.
+    </video>
+
+    <button type="button" id="fullscreen-video-btn">
+    View Fullscreen
+</button>
+    <button type="button" id="remove-video-btn">
+        Remove Video
+    </button>
+
+</div>
+
+<!-- Video Information -->
+<div id="video-info" class="hidden">
+
+    <h3>Video Information</h3>
+
+    <p><strong>File Name:</strong> <span id="video-name"></span></p>
+
+    <p><strong>File Size:</strong> <span id="video-size"></span></p>
+
+    <p><strong>Duration:</strong> <span id="video-duration"></span></p>
+
+    <p><strong>Resolution:</strong> <span id="video-resolution"></span></p>
+
+    <p><strong>Format:</strong> <span id="video-format"></span></p>
+
+</div>
+        <!-- Video Trimming -->
+<div id="video-trim-section" class="hidden">
+
+    <h3>Trim Video</h3>
+
+    <label for="trim-start">Start Time (seconds)</label>
+    <input
+        type="number"
+        id="trim-start"
+        min="0"
+        step="0.1"
+        value="0"
+    >
+
+    <label for="trim-end">End Time (seconds)</label>
+    <input
+        type="number"
+        id="trim-end"
+        min="0"
+        step="0.1"
+    >
+
+    <p id="trim-duration">Selected Duration: 0 seconds</p>
+
+</div>
+            </div>
+
+            <!-- GENERATE BUTTON -->
+            <button type="button" id="generate-btn">
+                Generate Prompt
+            </button>
+
+            <!-- OUTPUT SECTION -->
+            <div class="output-section">
+
+                <h3>Generated Prompt</h3>
+
+                <div id="output">
+                    Your generated prompt will appear here.
+                </div>
+
+                <div class="output-actions">
+
+                    <button type="button" id="copy-btn">
+                        Copy Prompt
+                    </button>
+
+                    <button type="button" id="regenerate-btn">
+                        Regenerate
+                    </button>
+
+                    <button type="button" id="clear-btn">
+                        Clear
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+<!-- PROMPT HISTORY BUTTON -->
+<div class="history-trigger">
+    <button type="button" id="open-history-btn">
+        📚 Prompt History
+    </button>
+</div>
+
+<!-- PROMPT HISTORY VIEW -->
+<section class="history-section" id="history-section"
+         style="display: none;">
+
+    <div class="history-header">
+        <div>
+            <h2>Prompt History</h2>
+            <p>Explore your previously generated prompts.</p>
+        </div>
+
+        <button type="button" id="close-history-btn">
+            ✕ Close
+        </button>
+    </div>
+
+    <div class="history-tabs">
+
+        <button type="button" class="history-tab active"
+                data-type="text">📝 Text History</button>
+
+        <button type="button" class="history-tab"
+                data-type="image">🖼️ Image History</button>
+
+        <button type="button" class="history-tab"
+                data-type="video">🎬 Video History</button>
+
+    </div>
+
+    <button type="button" id="refresh-history-btn">
+        ↻ Refresh History
+    </button>
+
+    <div id="history-content" class="history-content">
+        <p>Loading history...</p>
+    </div>
+
+</section>
+    <!-- FEATURES SECTION -->
+    <section class="features">
+
+        <h2>Powerful Features</h2>
+
+        <p class="features-subtitle">
+            Everything you need to create better AI prompts.
+        </p>
+
+        <div class="features-container">
+
+            <!-- FEATURE 1 -->
+            <div class="feature-card">
+
+                <div class="feature-icon">✍️</div>
+
+                <h3>Text Prompt Generation</h3>
+
+                <p>
+                    Transform simple ideas into detailed,
+                    professional AI prompts instantly.
+                </p>
+
+            </div>
+
+            <!-- FEATURE 2 -->
+            <div class="feature-card">
+
+                <div class="feature-icon">🖼️</div>
+
+                <h3>Image Analysis</h3>
+
+                <p>
+                    Describe images, recreate visuals,
+                    and analyze artistic styles.
+                </p>
+
+            </div>
+
+            <!-- FEATURE 3 -->
+            <div class="feature-card">
+
+                <div class="feature-icon">🎬</div>
+
+                <h3>Video Prompt Generation</h3>
+
+                <p>
+                    Analyze videos and generate detailed,
+                    scene-by-scene AI prompts.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 PromptAI. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
