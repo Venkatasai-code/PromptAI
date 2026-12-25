@@ -5,3 +5,4 @@ python-dotenv
 google-genai
 Pillow
 python-multipart
+imageio-ffmpeg
